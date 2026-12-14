@@ -1,0 +1,107 @@
+{
+  "Supplier Defect Rate": [
+    "Calculate supplier defect rate.",
+    "What percentage of the products we received were defective?",
+    "What’s our defect rate?",
+    "How do I calculate supplier defect rate?",
+    "I want to measure defects by supplier.",
+    "Which suppliers send us the most faulty parts?",
+    "What types of defects keep showing up?",
+    "Do we know what’s causing these defects?",
+    "Has our supplier defect rate gone down?"
+  ],
+  "Inventory Aging": [
+    "Show me our inventory aging.",
+    "Which products have been sitting in the warehouse the longest?",
+    "How old is our stock?",
+    "How do I calculate inventory aging?",
+    "I want to see how long items sit in storage before they sell.",
+    "Which items are slow to sell?",
+    "How much cash is tied up in stock over 90 days old?",
+    "Can you group our inventory by age?",
+    "How long did it take us to sell each batch?"
+  ],
+  "Inventory Carrying Cost": [
+    "Calculate our inventory carrying cost.",
+    "How much is it costing us to keep stock on hand?",
+    "What are our holding costs?",
+    "How do I calculate inventory carrying costs?",
+    "I want to see what we spent storing inventory last quarter.",
+    "How much does it cost to hold this stock for a month?",
+    "How much more are we paying to carry the extra stock?",
+    "Which products cost us the most to keep in storage?",
+    "Why did our inventory carrying costs go up?"
+  ],
+  "Inventory Turnover Ratio": [
+    "Calculate our inventory turnover ratio.",
+    "How often do we sell through and replace our stock?",
+    "What’s our inventory turnover?",
+    "How do I calculate the inventory turnover ratio?",
+    "I want to measure stock turnover by product.",
+    "How many times did we turn over our stock last year?",
+    "Which products turn over fastest?",
+    "Has our inventory turnover improved?",
+    "What does a high inventory turnover ratio mean?"
+  ],
+  "Procurement ROI": [
+    "Calculate procurement ROI.",
+    "How much do we get back for every dollar we invest in procurement?",
+    "What’s our return on investment in procurement?",
+    "How do I measure procurement ROI?",
+    "I want to calculate the ROI on this sourcing project.",
+    "Did the savings cover the cost of running procurement?",
+    "How much did procurement contribute to our financial results?",
+    "What was the return on our procurement initiatives last year?",
+    "Which sourcing projects gave us the best return?"
+  ],
+  "Vendor Availability": [
+    "Measure vendor availability.",
+    "Which suppliers have enough stock to fill our urgent orders?",
+    "What’s our vendor availability rate?",
+    "How do I calculate vendor availability?",
+    "I want to compare supplier availability for rush orders.",
+    "How often do our suppliers have what we need in stock?",
+    "What share of our orders could vendors fill from stock?",
+    "Can we count on this supplier for urgent requests?",
+    "Is 90% vendor availability good?"
+  ],
+  "Purchase Order Cycle Time": [
+    "Calculate our PO cycle time.",
+    "How long does it take from purchase requisition to delivery?",
+    "What’s our average purchase order cycle time?",
+    "How do I measure PO cycle time?",
+    "I want to see how long it takes from requesting an item to receiving it.",
+    "How quickly do our urgent purchase requests get delivered?",
+    "Which stage of the purchasing process takes the longest?",
+    "Are purchase orders taking longer to complete this quarter?",
+    "How long did it take to receive everything we requested?",
+    "How long did it take from placing the order until we received everything?",
+    "Show me both ways to calculate PO cycle time.",
+    "This order has several POs. How long did it take to receive the last item?"
+  ],
+  "Supplier Lead Times": [
+    "Calculate supplier lead times.",
+    "How long do suppliers take to ship after we place an order?",
+    "What’s our average supplier lead time?",
+    "How do I calculate supplier lead time?",
+    "I want to compare lead times by supplier.",
+    "Which supplier ships the fastest?",
+    "How many days passed between placing the order and dispatch?",
+    "Are our suppliers taking longer to ship than last quarter?",
+    "Which orders took the longest to ship?",
+    "How long did it take from PO acceptance until everything was delivered?",
+    "Compare the two supplier lead times for this order.",
+    "The supplier delivered in batches. How long until the whole order arrived?"
+  ],
+  "Emergency Purchase Ratio": [
+    "Calculate our emergency purchase ratio.",
+    "How often do we have to make emergency purchases?",
+    "What percentage of our purchases were emergencies?",
+    "How do I measure the emergency purchase ratio?",
+    "I want to track rush purchases by department.",
+    "Are we making fewer last-minute purchases?",
+    "How many of our orders were urgent last month?",
+    "Which teams rely most on emergency buying?",
+    "What does a lower emergency purchase ratio tell us about planning?"
+  ]
+}

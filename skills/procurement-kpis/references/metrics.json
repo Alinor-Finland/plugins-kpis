@@ -1,0 +1,144 @@
+{
+  "Supplier Defect Rate": {
+    "description": "The percentage of products received from a supplier that are defective.",
+    "interpretation": "A lower rate can indicate better quality control. Break down recurring defects by type and supplier. Only attribute causes when inspection or investigation records support them.",
+    "measurement_scope": "Use inspected units as the denominator, even when total receipts differ. Count each substandard unit once regardless of defect codes. Label sampled results as applying to inspected units.",
+    "clarification": "How many units were inspected and how many of those units were substandard?",
+    "calculation": {
+      "code": "SDR",
+      "formula": "Total substandard products / Total units inspected",
+      "numerator": "substandard_products",
+      "denominator": "units_inspected",
+      "unit": "%",
+      "counts": true
+    }
+  },
+  "Inventory Aging": {
+    "description": "How long items sit in storage before they sell and how long unsold stock has been on hand.",
+    "interpretation": "Older inventory can signal slow sales and cash tied up in stock. Use quantities and values to measure the amount tied up.",
+    "measurement_scope": "Use the average cost of inventory at its present level and COGS for the reporting period. The result is a fraction or multiple of that period. Convert to days only with a known period length. For actual item ages or aging buckets, use stock entry and sale or snapshot dates as a separate analysis.",
+    "clarification": "What are the average cost of the current inventory and the cost of goods sold for the period?",
+    "calculation": {
+      "code": "Average Age of Inventory",
+      "formula": "Average cost of inventory at its present level / Cost of goods sold",
+      "numerator": "average_inventory_cost",
+      "denominator": "cogs",
+      "unit": "periods",
+      "counts": false
+    }
+  },
+  "Inventory Carrying Cost": {
+    "description": "What it costs to hold inventory over time.",
+    "interpretation": "More stock can raise total holding costs. Show which cost components changed if the records allow a breakdown.",
+    "measurement_scope": "Divide holding costs for the period by the total inventory value. If asked how much was spent, give the monetary holding cost separately from the carrying cost rate.",
+    "clarification": "What were the holding costs and total inventory value for that period?",
+    "calculation": {
+      "code": "ICC",
+      "formula": "Inventory holding cost / Total value of inventory",
+      "numerator": "holding_cost",
+      "denominator": "total_inventory_value",
+      "unit": "%",
+      "counts": false
+    }
+  },
+  "Inventory Turnover Ratio": {
+    "description": "How often inventory is sold and replaced over a given period.",
+    "interpretation": "Higher turnover can suggest more efficient inventory management. Check for stockouts before treating a higher ratio as an improvement.",
+    "measurement_scope": "Match the cost of goods sold and average inventory value to the same period, currency and valuation basis. Use the supplied average or the agreed averaging method. Report turns for that period.",
+    "clarification": "What were the cost of goods sold and average inventory value for this period?",
+    "calculation": {
+      "code": "ITR",
+      "formula": "Cost of goods sold / Average inventory",
+      "numerator": "cogs",
+      "denominator": "average_inventory",
+      "unit": "turns",
+      "counts": false
+    }
+  },
+  "Procurement ROI": {
+    "description": "The financial gain from procurement activities relative to the investment in those activities.",
+    "interpretation": "Shows how procurement contributes to financial performance. Distinguish realized gains from estimates and cost avoidance.",
+    "measurement_scope": "Use the same year, scope and currency for both values. Divide annual cost savings directly by annual procurement cost. Do not subtract procurement cost from savings or substitute purchase spend. Present the return as a multiple, or as the equivalent percentage on request.",
+    "clarification": "What were the annual cost savings and annual procurement cost for the same year?",
+    "calculation": {
+      "code": "P.ROI",
+      "formula": "Annual cost savings / Annual procurement cost",
+      "numerator": "annual_cost_savings",
+      "denominator": "annual_procurement_cost",
+      "unit": "multiple",
+      "counts": false
+    }
+  },
+  "Vendor Availability": {
+    "description": "How often suppliers have enough stock to meet demand, especially for urgent orders.",
+    "interpretation": "Higher availability can indicate a more dependable supplier. Alinor uses 90% availability as an example of strong reliability. It is not a universal target or a default pass threshold.",
+    "measurement_scope": "Use the same vendor and period for both counts. Count availability once per order opportunity. Distinguish item quantities from availability events. Include all orders placed with that vendor in scope. For ambiguous multi-item orders or partial availability, confirm the counting rule.",
+    "clarification": "For an order with only some items available, should that order count as available?",
+    "calculation": {
+      "code": "VA",
+      "formula": "Number of times items were available with the vendor / Total orders placed with that vendor",
+      "numerator": "available_occurrences",
+      "denominator": "orders_placed",
+      "unit": "%",
+      "counts": true
+    }
+  },
+  "Purchase Order Cycle Time": {
+    "description": "Choose requisition to final delivery or order placement to final receipt.",
+    "interpretation": "A shorter cycle can help meet urgent needs. Requisition to final delivery includes time before order placement. Compare results using the same endpoints.",
+    "measurement_scope": "Measure each parent order once. Use the earliest requisition and last delivery, or the earliest placement and last receipt. A receipt records goods received by the buyer. A delivery records delivery to the destination. Use the chosen event consistently across all POs.",
+    "clarification": "Should I measure from requisition to final delivery, from order placement to final receipt, or show both?",
+    "calculation": {
+      "code": "POC",
+      "unit": "days",
+      "methods": {
+        "requisition_to_delivery": {
+          "start": "requisition",
+          "end": "delivery",
+          "formula": "Last delivery minus earliest requisition"
+        },
+        "placement_to_receipt": {
+          "start": "placement",
+          "end": "receipt",
+          "formula": "Last receipt minus earliest order placement"
+        }
+      }
+    }
+  },
+  "Supplier Lead Times": {
+    "description": "Choose order placement to final shipment or PO acceptance to final delivery.",
+    "interpretation": "The shipment method measures time to dispatch. The delivery method includes transit after the supplier accepts the PO. Compare results using the same endpoints.",
+    "measurement_scope": "For time until the entire order is delivered use earliest PO acceptance to last delivery. For dispatch use earliest order placement to last shipment. When one order spans multiple POs, a partial delivery cannot close the delivery interval.",
+    "clarification": "Should I measure from order placement to final shipment, from PO acceptance to final delivery, or show both?",
+    "calculation": {
+      "code": "SLT",
+      "unit": "days",
+      "methods": {
+        "placement_to_shipment": {
+          "start": "placement",
+          "end": "shipment",
+          "formula": "Last shipment minus earliest order placement"
+        },
+        "acceptance_to_delivery": {
+          "start": "acceptance",
+          "end": "delivery",
+          "formula": "Last delivery minus earliest PO acceptance"
+        }
+      }
+    }
+  },
+  "Emergency Purchase Ratio": {
+    "description": "The share of purchases made on an emergency basis.",
+    "interpretation": "A lower share can suggest better procurement planning and fewer urgent purchases. Check the actual counts before reporting fewer emergencies. The ratio alone cannot establish the cause.",
+    "measurement_scope": "Use purchase counts over one fixed period. Count emergency purchases within the total, using the same purchase unit. An explicitly requested spend share is a separate measure.",
+    "clarification": "For the same period, how many purchases were emergencies and how many purchases were made in total?",
+    "calculation": {
+      "code": "EPR",
+      "formula": "Number of emergency purchases / Total purchases during the same fixed period",
+      "numerator": "emergency_purchases",
+      "denominator": "total_purchases",
+      "unit": "%",
+      "counts": true
+    }
+  }
+}
