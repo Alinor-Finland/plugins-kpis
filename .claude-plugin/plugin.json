@@ -16,5 +16,5 @@
     "purchasing",
     "alinor"
   ],
-  "icon": "./assets/icon.png"
+  "icon": ".claude-plugin/icon.png"
 }
